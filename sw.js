@@ -4,7 +4,7 @@
  * NEUE FASSUNG EINSPIELEN: Nach jeder Aenderung an einer Datei die Zahl in
  * VERSION um eins hochzaehlen. Nur dann holen die Handys die neuen Dateien.
  */
-var VERSION = 1;
+var VERSION = 2;
 var ZWISCHENSPEICHER = 'haarprobe-v' + VERSION;
 
 var DATEIEN = [
@@ -13,7 +13,6 @@ var DATEIEN = [
   'style.css',
   'katalog.js',
   'logik.js',
-  'foto.js',
   'app.js',
   'manifest.webmanifest',
   'icon.svg',

@@ -150,26 +150,6 @@
     return zeilen.join('\n');
   }
 
-  // ---------- Foto ----------
-  // Neue Groesse: laengste Seite hoechstens max, nie vergroessern
-  function fotoMasse(breite, hoehe, max) {
-    max = max || 1600;
-    var lang = Math.max(breite, hoehe);
-    if (!lang || lang <= max) return { breite: breite, hoehe: hoehe };
-    var f = max / lang;
-    return { breite: Math.round(breite * f), hoehe: Math.round(hoehe * f) };
-  }
-
-  // Welcher Weg beim Knopf "An Gemini schicken"?
-  // 'datei' = Foto und Text teilen, 'text' = nur Text teilen, 'foto-fehlt' = erst Foto waehlen,
-  // 'kopieren' = kein Teilen moeglich (z. B. am PC), Ersatzweg mit Kopieren und Gemini oeffnen
-  function teilenWeg(kannTeilen, kannDateien, hatFoto) {
-    if (!kannTeilen) return 'kopieren';
-    if (!hatFoto) return 'foto-fehlt';
-    if (kannDateien) return 'datei';
-    return 'text';
-  }
-
   var Logik = {
     VERSION: VERSION, SCHLUESSEL: SCHLUESSEL,
     NACHBESSERN_HAARE: NACHBESSERN_HAARE, NACHBESSERN_BRAUEN: NACHBESSERN_BRAUEN,
@@ -177,7 +157,7 @@
     anweisungFrisur: anweisungFrisur, anweisungVorbild: anweisungVorbild, anweisungBraue: anweisungBraue,
     leererZustand: leererZustand, ladeZustand: ladeZustand, speicherText: speicherText,
     auswahl: auswahl, setzeAuswahl: setzeAuswahl, istFavorit: istFavorit, favoritUmschalten: favoritUmschalten,
-    favoritenText: favoritenText, fotoMasse: fotoMasse, teilenWeg: teilenWeg
+    favoritenText: favoritenText
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Logik;
   else wurzel.Logik = Logik;

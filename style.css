@@ -28,16 +28,12 @@ p { margin: .3rem 0; }
 .leise { color: var(--leise); font-size: .95rem; }
 .mitte { text-align: center; }
 
-/* Kopf mit Foto */
+/* Kopf */
 .kopf {
   padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
   background: linear-gradient(180deg, #f3e3e6, var(--grund));
 }
-.kopf h1 { margin: 0 0 8px; font-size: 1.6rem; color: var(--akzent-dunkel); letter-spacing: .02em; }
-.fotoleiste { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.foto-vorschau { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
-.foto-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; }
-.foto-satz { flex-basis: 100%; margin: 0; font-size: .88rem; color: var(--leise); }
+.kopf h1 { margin: 0; font-size: 1.6rem; color: var(--akzent-dunkel); letter-spacing: .02em; }
 
 .inhalt { padding: 8px 16px 24px; max-width: 760px; margin: 0 auto; outline: none; }
 .titel { margin-top: 10px; }
@@ -152,6 +148,18 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   box-shadow: 0 4px 14px rgba(0,0,0,.25); max-width: 560px; margin: 0 auto;
 }
 .hinweis[hidden], .kopierfenster[hidden] { display: none; }
+
+.knopfreihe.klein > .knopf { flex: 1 1 120px; }
+
+/* Fester Balken mit dem Hauptknopf in der Detailansicht, ueber der Leiste */
+.aktionsbalken {
+  position: fixed; left: 0; right: 0; bottom: calc(67px + env(safe-area-inset-bottom)); z-index: 31;
+  padding: 10px 16px; background: rgba(250,244,241,.96); border-top: 1px solid var(--linie);
+}
+.aktionsbalken[hidden] { display: none; }
+.aktionsbalken .knopf-gross { margin: 0; max-width: 560px; display: flex; margin: 0 auto; }
+body.mit-balken { padding-bottom: calc(160px + env(safe-area-inset-bottom)); }
+body.mit-balken .hinweis { bottom: calc(160px + env(safe-area-inset-bottom)); }
 
 /* Kopierfenster (Ersatzweg) */
 .kopierfenster { position: fixed; inset: 0; background: rgba(40,25,30,.5); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
