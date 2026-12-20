@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Haarprobe</title>
+  <meta name="description" content="Frisuren und Augenbrauen aussuchen und auf dem eigenen Foto mit Gemini anprobieren">
+  <meta name="theme-color" content="#faf4f1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kopf">
+    <h1>Haarprobe</h1>
+    <div id="fotoleiste" class="fotoleiste"></div>
+    <input id="foto-eingabe" type="file" accept="image/*" hidden>
+  </header>
+
+  <main id="inhalt" class="inhalt" tabindex="-1"></main>
+
+  <div id="hinweis" class="hinweis" role="status" aria-live="polite" hidden></div>
+
+  <div id="kopierfenster" class="kopierfenster" hidden>
+    <div class="kopierkasten" role="dialog" aria-labelledby="kopier-titel">
+      <h2 id="kopier-titel">Bitte selbst kopieren</h2>
+      <p>Das automatische Kopieren hat nicht geklappt. Lange in den Text drücken, „Alles auswählen“ und dann „Kopieren“ wählen.</p>
+      <textarea id="kopiertext" readonly rows="8"></textarea>
+      <button type="button" id="kopier-zu" class="knopf knopf-haupt">Schließen</button>
+    </div>
+  </div>
+
+  <nav class="leiste" id="leiste" aria-label="Bereiche">
+    <button type="button" data-ansicht="frisuren"><span class="symbol" aria-hidden="true">✂</span>Frisuren</button>
+    <button type="button" data-ansicht="brauen"><span class="symbol" aria-hidden="true">〰</span>Augenbrauen</button>
+    <button type="button" data-ansicht="favoriten"><span class="symbol" aria-hidden="true">★</span>Favoriten</button>
+    <button type="button" data-ansicht="tipps"><span class="symbol" aria-hidden="true">ⓘ</span>Tipps</button>
+  </nav>
+
+  <script src="katalog.js"></script>
+  <script src="logik.js"></script>
+  <script src="foto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
